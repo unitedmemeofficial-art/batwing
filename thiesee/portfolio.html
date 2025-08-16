@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hello, I'm Batwing</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      background: radial-gradient(ellipse 80% 120% at 50% 35%, #242761 50%, #181b2b 100%);
+      color: #e0e6f5;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position:relative;
+    }
+    /* --- Animated gradient for text area --- */
+    .cool-bg {
+      background: linear-gradient(120deg, #3ec2ff80, #7f80ff80 30%, #224cffb0 80%);
+      background-size: 400% 400%;
+      animation: gradientMove 6s ease-in-out infinite;
+      border-radius: 26px;
+      box-shadow: 0 0 36px #224cff33, 0 18px 36px #181b2b55;
+      padding: 40px 40px 36px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    @keyframes gradientMove {
+      0%{background-position:0% 95%;}
+      50%{background-position:100% 10%;}
+      100%{background-position:0% 95%;}
+    }
+    /* --- Bubbles (gradient glass) --- */
+    .bubbles {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .bubble {
+      position: absolute;
+      border-radius: 50%;
+      box-shadow: 0 0 36px 12px rgba(62,194,255,0.10), 0 8px 24px rgba(90,120,255,0.17);
+      opacity: 0.79;
+      animation: bubbleMove 24s linear infinite;
+      background: radial-gradient(circle at 40% 40%, rgba(255,255,255,0.38) 0%, rgba(62,194,255,0.25) 62%, rgba(80,100,255,0.18) 100%);
+      border: 2px solid rgba(255,255,255,0.10);
+      backdrop-filter: blur(2px);
+      will-change: transform;
+    }
+    /* --- Additional animated shapes and particles preserved --- */
+    .bubble:nth-child(1) {width: 170px; height: 170px; left: 10vw; top: 16vh; animation-duration: 23s;}
+    .bubble:nth-child(2) {width: 90px; height: 90px; left: 77vw; top: 54vh; animation-duration: 25s;}
+    .bubble:nth-child(3) {width: 65px; height: 65px; left: 27vw; top: 83vh; animation-duration: 21s;}
+    .bubble:nth-child(4) {width: 135px; height: 135px; left: 85vw; top: 18vh; animation-duration: 28s;}
+    .bubble:nth-child(5) {width: 90px; height: 90px; left: 53vw; top: 39vh; animation-duration: 21s;}
+    .bubble:nth-child(6) {width: 110px; height: 110px; left: 44vw; top: 11vh; animation-duration: 22s;}
+    .bubble:nth-child(7) {width: 72px; height: 72px; left: 60vw; top: 81vh; animation-duration: 29s;}
+    @keyframes bubbleMove {
+      0%   { transform: translateY(0) scale(1); opacity:0.78;}
+      40%  { transform: translateY(-52px) scale(1.1); opacity:0.93;}
+      50%  { filter: blur(2px);}
+      100% { transform: translateY(0) scale(1); opacity:0.8;}
+    }
+    .polygon {
+      position: absolute; pointer-events: none; z-index: 0; opacity:0.12; filter: blur(1px); animation: polyFloat 23s linear infinite;
+    }
+    .polygon.tri1 { top:22vh; left:16vw; width: 54px; height:54px; background: linear-gradient(115deg,#3ec2ff22 40%, #8957f622 100%); clip-path: polygon(50% 0%, 0% 100%, 100% 100%); animation-duration:19s;}
+    .polygon.tri2 { top:56vh; left:78vw; width: 60px; height:60px; background: linear-gradient(135deg,#fff9 20%,#224cff22 100%); clip-path: polygon(50% 0%, 0% 100%, 100% 100%); animation-duration:25s;}
+    .polygon.circle { top:12vh; left:80vw; width: 44px; height:44px; background: radial-gradient(circle at 35% 35%, #fff8 15%, #3ec2ff11 100%); border-radius:50%; animation-duration:32s; filter: blur(2px);}
+    .polygon.square { top:81vh; left:18vw; width:50px;height:50px; background: linear-gradient(45deg, #7f80ff44 10%,#3ec2ff44 100%); border-radius:12px; animation-duration:28s;}
+    @keyframes polyFloat { 0%{ transform: translateY(0) scale(1);} 50%{ transform: translateY(-44px) scale(1.07);} 100%{ transform: translateY(0) scale(1);} }
+    .particles { position:fixed; width:100vw;height:100vh; top:0;left:0; pointer-events:none; z-index:0;}
+    .particle { position:absolute; width:4px;height:4px;background: #fff; border-radius:50%; opacity:0.11; animation: sparkle 7s linear infinite; box-shadow: 0 0 14px #3ec2ffbb;}
+    .particle:nth-child(1){top:7vh; left:20vw; animation-delay:0s;}
+    .particle:nth-child(2){top:24vh; left:14vw; animation-delay:.5s;}
+    .particle:nth-child(3){top:78vh; left:17vw; animation-delay:1.7s;}
+    .particle:nth-child(4){top:13vh; left:68vw; animation-delay:2.2s;}
+    .particle:nth-child(5){top:46vh; left:87vw; animation-delay:1s;}
+    .particle:nth-child(6){top:80vh; left:60vw; animation-delay:2.5s;}
+    .particle:nth-child(7){top:79vh; left:40vw; animation-delay:3.1s;}
+    .particle:nth-child(8){top:55vh; left:37vw; animation-delay:1.2s;}
+    @keyframes sparkle { 0%{opacity:0.15;} 50%{opacity:.6;transform:scale(1.9);} 100%{opacity:0.13;} }
+    /* --- Slide-in/fade-in text area --- */
+    .slide-in {
+      opacity: 0;
+      transform: translateY(60px) scale(0.96);
+      transition: opacity 0.7s cubic-bezier(.6,-0.22,.31,1.17), transform 0.7s cubic-bezier(.6,-0.22,.31,1.17);
+      will-change: opacity, transform;
+    }
+    .slide-in.active {
+      opacity: 0.98;
+      transform: translateY(0) scale(1);
+    }
+    header {
+      background: #111428;
+      padding: 0;
+      border-bottom: 2px solid #224cff;
+      position: relative;
+      z-index: 1;
+    }
+    .nav {display: flex; justify-content: flex-end; align-items: center; max-width: 1040px; margin: 0 auto; padding: 0 24px; height: 52px;}
+    .nav .menu a {color: #fff; margin-left: 40px; font-weight: 600; text-decoration: none; font-size: 1.12rem; transition: color 0.2s; cursor: pointer; position: relative; overflow: hidden; border-radius:8px; padding:9px 18px; display:inline-block; background: none;}
+    .nav .menu a::before {content: ''; position: absolute; top: 0; left: -60px; width: 50px; height: 100%; background: linear-gradient(120deg, rgba(255,255,255,0.0) 0%, rgba(255,255,255,0.28) 50%, rgba(255,255,255,0.0) 100%); transform: skewX(-28deg); transition: left 0.5s; z-index: 2;}
+    .nav .menu a:hover::before {left: 100%;transition: left 0.5s;}
+    .nav .menu a.active,.nav .menu a:hover {color: #3ec2ff; border-bottom: 2px solid #3ec2ff; padding-bottom: 3px; font-size:1.19rem; background: none;}
+    main {position: relative; z-index: 1; max-width: 1100px; margin: 0 auto;}
+    .hero-title {font-size: 3rem; font-weight: bold; color: #3ec2ff; margin-bottom: 0.4rem; letter-spacing: 1px;}
+    .hero-title .highlight {color: #7f80ff; font-weight: 600;}
+    .hero-sub {font-size: 1.25rem; font-weight: bold; margin-bottom: 1.6rem; color: #faf9fb;}
+    .hero-desc {font-size: 1.13rem; margin-bottom: 2.2rem; line-height: 1.7; color: #dbeefd; font-weight: 500;}
+    .skills {display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 2.3rem;}
+    .skills button {position:relative; background: #212645; color: #3ec2ff; border: 1.2px solid #3ec2ff; border-radius: 24px; padding: 9px 24px; font-size: 1rem; font-weight: 500; cursor: pointer; margin-bottom: 12px; transition: background 0.2s, transform 0.19s; overflow: hidden; outline:none;}
+    .skills button::before {content:'';position:absolute;top:0; left:-60px;width:50px; height:100%;background:linear-gradient(120deg, rgba(255,255,255,0.0) 0%, rgba(255,255,255,0.37) 50%, rgba(255,255,255,0.0) 100%);transform:skewX(-28deg);transition:left 0.5s;z-index:2;pointer-events:none;}
+    .skills button:hover {background: #3ec2ff; color: #181b2b; transform: scale(1.09); z-index:1;}
+    .skills button:hover::before {left: 100%;transition: left 0.5s;}
+    .skills button:active {transform: scale(0.97);}
+    .social-links, .group-link {display: flex; gap: 24px; margin-bottom: 2rem; flex-wrap: wrap;}
+    .social-links a, .group-link {position:relative; background: #3ec2ff; color: #181b2b; border-radius: 22px; padding: 11px 25px; font-weight: 600; text-decoration: none; font-size: 1.1rem; min-width:160px; transition: background 0.2s, transform 0.19s; display: flex; align-items: center; gap: 8px; box-sizing:border-box; overflow:hidden;}
+    .social-links a:hover, .group-link:hover {background: #224cff; color: #fff; transform:scale(1.06)}
+    .social-links a::before, .group-link::before {content: ''; position: absolute; top: 0; left: -60px; width: 50px; height: 100%; background: linear-gradient(120deg, rgba(255,255,255,0.0) 0%, rgba(255,255,255,0.36) 50%, rgba(255,255,255,0.0) 100%); transform: skewX(-28deg); transition: left 0.5s; z-index: 2; pointer-events:none;}
+    .social-links a:hover::before, .group-link:hover::before {left: 100%; transition: left 0.5s;}
+    .group-link {background: #212645; color: #3ec2ff; border-radius: 22px; text-align:center; margin-bottom:0; padding: 9px 18px; min-width:140px;}
+    .page {display: none; max-width: 700px; margin: 34px auto 0 auto;}
+    .page.active {display: block;}
+    .cool-bg {z-index:2;}
+    .slide-in {opacity: 0; transform: translateY(60px) scale(0.96); transition: opacity 0.7s cubic-bezier(.6,-0.22,.31,1.17), transform 0.7s cubic-bezier(.6,-0.22,.31,1.17); will-change: opacity, transform;}
+    .slide-in.active {opacity: 0.98; transform: translateY(0) scale(1);}
+    .pricing-table {width: 100%; border-collapse: collapse; margin-bottom: 18px;}
+    .pricing-table th, .pricing-table td {border: none; padding: 12px 16px; text-align: left; font-size: 1.08rem;}
+    .pricing-table th {color: #3ec2ff; font-size: 1.13rem; font-weight: bold; border-bottom: 2px solid #3ec2ff; background:transparent;}
+    .pricing-table td {background: #283056; color: #e0e6f5; border-radius: 8px;}
+    @media (max-width: 900px) {.cool-bg {padding:20px;}}
+    @media (max-width: 700px) {.cool-bg{ padding:10px;} .nav {flex-direction:column;align-items:flex-start;gap:12px;} .social-links,.group-link{gap:13px;}
+      .skills button {padding: 7px 12px;}
+    }
+  </style>
+  <script>
+    // Sliding animation triggers on tab click
+    document.addEventListener("DOMContentLoaded", function () {
+      const showPage = (id) => {
+        document.querySelectorAll('.page').forEach(pg => {
+          pg.classList.remove('active');
+          let inner = pg.querySelector('.slide-in');
+          if(inner) inner.classList.remove('active');
+        });
+        document.getElementById(id).classList.add('active');
+        setTimeout(()=>{
+          let inner = document.getElementById(id).querySelector('.slide-in');
+          if(inner) inner.classList.add('active');
+        },100); // delay for transition
+      };
+      document.querySelectorAll('.nav .menu a').forEach(link => {
+        link.addEventListener('mouseenter', function(){this.classList.add('hovering');});
+        link.addEventListener('mouseleave', function(){this.classList.remove('hovering');});
+        link.addEventListener('click', function (e) {
+          e.preventDefault();
+          document.querySelectorAll('.nav .menu a').forEach(a => a.classList.remove('active'));
+          this.classList.add('active');
+          if (this.href.endsWith('#contact')) {
+            showPage('contact');
+            document.getElementById('portfolio').style.display = 'none';
+          } else {
+            showPage('portfolio');
+            document.getElementById('portfolio').style.display = 'block';
+          }
+        });
+      });
+      showPage('portfolio');
+      document.getElementById('portfolio').style.display = 'block';
+    });
+  </script>
+</head>
+<body>
+  <div class="bubbles">
+    <div class="bubble"></div><div class="bubble"></div><div class="bubble"></div>
+    <div class="bubble"></div><div class="bubble"></div><div class="bubble"></div><div class="bubble"></div>
+    <!-- Floating polygons for background interest -->
+    <div class="polygon tri1"></div>
+    <div class="polygon tri2"></div>
+    <div class="polygon circle"></div>
+    <div class="polygon square"></div>
+  </div>
+  <div class="particles">
+    <div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div>
+    <div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div>
+  </div>
+  <header>
+    <div class="nav">
+      <div class="menu">
+        <a class="active" href="#portfolio">PORTFOLIO</a>
+        <a href="#contact">CONTACT & PRICING</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div id="portfolio" class="page active">
+      <div class="cool-bg slide-in active">
+        <section class="hero">
+          <div class="hero-title">Hello, I'm <span class="highlight">Batwing</span></div>
+          <div style="font-size:1.41rem; font-weight:600; margin-bottom:2rem; color:#fff;">Professional Roblox Builder & GUI Designer</div>
+          <div class="hero-desc">
+            Hello <span>👋</span> I am Batwing, a Roblox builder and GUI designer with <b>3 years of experience.</b> I worked on multiple projects and mostly focus on building, scripting, workflow, regulations, and guides. I work heavily on websites and GUIs to improve the journey of game development.<br><br>
+          </div>
+          <div class="skills">
+            <button>BUG FIXING</button>
+            <button>SYSTEMS E.G. DATASTORE ETC</button>
+            <button>MOVEMENT SYSTEMS</button>
+            <button>UI/UX DESIGN</button>
+            <button>UI ANIMATIONS</button>
+            <button>GAME PASSES</button>
+            <button>CURRENCY SYSTEMS</button>
+            <button>GUI SCRIPTING</button>
+            <button>WORKFLOW MANAGEMENT</button>
+            <button>BUILDING</button>
+          </div>
+        </section>
+      </div>
+    </div>
+    <div id="contact" class="page">
+      <div class="cool-bg slide-in">
+        <h2 style="color:#3ec2ff;">Contact & Pricing</h2>
+        <div style="margin-bottom:1rem;">
+          For commissions and work, message me via the channels below. My rates:
+        </div>
+        <table class="pricing-table">
+          <tr>
+            <th>Service</th>
+            <th>Price</th>
+          </tr>
+          <tr>
+            <td>GUI Design & Animation</td>
+            <td>100–700 Robux</td>
+          </tr>
+          <tr>
+            <td>Classic Studio Building</td>
+            <td>100–10,000 Robux</td>
+          </tr>
+        </table>
+        <div class="social-links" style="margin-top:2.5rem;">
+          <a href="https://www.roblox.com/users/5171369791/profile" target="_blank">🕹️ Roblox Profile</a>
+          <a href="https://discord.com/users/1396735917481267313" target="_blank">💬 Discord</a>
+          <a href="https://www.youtube.com/@Bentobat" target="_blank">▶️ YouTube</a>
+        </div>
+        <div class="group-link" style="margin-bottom:0;">
+          <a href="https://www.roblox.com/communities/63854745/Bats-Vanguard" target="_blank">🦇 Bats Vanguard Group</a>
+        </div>
+        <div style="margin-top:2rem;">
+          Want something custom or have a collaboration idea?<br>
+          Reach out and I’ll get back to you fast!
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
